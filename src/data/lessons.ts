@@ -1,0 +1,59 @@
+import { audioFilesByLesson } from './audioAvailability.generated';
+
+export interface Lesson {
+  id: `lesson-${string}`;
+  number: number;
+  titleArabic: string;
+  audioSrc: string;
+  duration?: number;
+  description?: string;
+  isAvailable: boolean;
+}
+
+export const lessonTitles = [
+  'جُحَا وَ الْمِفْتَاحُ الضَّائِعُ',
+  'جُحَا وَ رَائِحَةُ الطَّعَامِ',
+  'جُحَا وَ حِمَارُهُ',
+  'جُحَا وَ الْقِدْرُ',
+  'جُحَا وَ بَابُ الْبَيْتِ',
+  'جُحَا وَ الْجَارُ الْبَخِيلُ',
+  'جُحَا وَ الْقَمِيصُ الْجَدِيدُ',
+  'جُحَا وَ الضَّيْفُ الثَّقِيلُ',
+  'جُحَا وَ بَائِعُ الدَّقِيقِ',
+  'جُحَا وَ حِذَاؤُهُ',
+  'جُحَا وَ ثَمَنُ الْبَيْضِ',
+  'جُحَا وَ الْقَمَرُ فِي الْبِئْرِ',
+  'جُحَا وَ السَّمَكَةُ الصَّغِيرَةُ',
+  'جُحَا وَ لَبَنُ الْبُحَيْرَةِ',
+  'جُحَا وَ الْحَبْلُ',
+  'جُحَا وَ مِلْعَقَةُ الشَّايِ',
+  'جُحَا وَ الْحِمَارُ الضَّائِعُ',
+  'جُحَا وَ ضَفَادِعُ الْبِرْكَةِ',
+  'جُحَا وَ الْعِمَامَةُ الْجَدِيدَةُ',
+  'جُحَا وَ شُورْبَةُ الْقِدْرِ الْفَارِغَةِ',
+  'جُحَا وَ السُّلَّمُ فِي الْبُسْتَانِ',
+  'جُحَا وَ جَارُهُ الْمُزْعِجُ',
+  'جُحَا وَ الْبُلْبُلُ فَوْقَ شَجَرَةِ الْمِشْمِشِ',
+  'جُحَا وَ اللِّصُّ الَّذِي نَقَلَ أَثَاثَهُ',
+  'جُحَا وَ رُكُوبُ الْحِمَارِ بِالْعَكْسِ',
+  'جُحَا وَ الْحَمِيرُ الْعَشَرَةُ',
+  'جُحَا وَ الْخَصْمَانِ',
+  'جُحَا وَ مِسْمَارُهُ',
+  'جُحَا وَ الرِّسَالَةُ الْغَامِضَةُ',
+  'جُحَا وَ جَرَّةُ الْخَلِّ',
+] as const;
+
+const e2eFixtureEnabled = import.meta.env.MODE === 'e2e';
+
+export const lessons: Lesson[] = lessonTitles.map((titleArabic, index) => {
+  const number = index + 1;
+  const id = `lesson-${String(number).padStart(2, '0')}` as const;
+
+  return {
+    id,
+    number,
+    titleArabic,
+    audioSrc: audioFilesByLesson[id as keyof typeof audioFilesByLesson] ?? `audio/${id}.mp3`,
+    isAvailable: id in audioFilesByLesson || (e2eFixtureEnabled && number <= 2),
+  };
+});
