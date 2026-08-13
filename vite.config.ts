@@ -2,16 +2,19 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-const repository = process.env.GITHUB_REPOSITORY?.split('/')[1];
-const base = process.env.BASE_PATH ?? (process.env.GITHUB_ACTIONS && repository ? `/${repository}/` : '/');
-const isE2e = process.env.NODE_ENV === 'test';
+export default defineConfig(({ mode }) => {
+  const repository = process.env.GITHUB_REPOSITORY?.split('/')[1];
+  const isTest = process.env.NODE_ENV === 'test';
+  const base = mode === 'e2e'
+    ? '/'
+    : process.env.BASE_PATH ?? (process.env.GITHUB_ACTIONS && repository ? `/${repository}/` : '/');
 
-export default defineConfig({
-  base,
-  plugins: [
+  return {
+    base,
+    plugins: [
     react(),
     VitePWA({
-      disable: isE2e,
+      disable: isTest,
       registerType: 'prompt',
       includeAssets: [
         'images/cover-optimized.webp',
@@ -51,13 +54,14 @@ export default defineConfig({
           },
         ],
       },
-      devOptions: { enabled: !isE2e },
+      devOptions: { enabled: !isTest },
     }),
-  ],
-  test: {
-    environment: 'jsdom',
-    setupFiles: './src/test/setup.ts',
-    exclude: ['tests/e2e/**', 'node_modules/**', 'dist/**'],
-    css: true,
-  },
+    ],
+    test: {
+      environment: 'jsdom',
+      setupFiles: './src/test/setup.ts',
+      exclude: ['tests/e2e/**', 'node_modules/**', 'dist/**'],
+      css: true,
+    },
+  };
 });

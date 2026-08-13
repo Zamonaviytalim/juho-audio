@@ -7,10 +7,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const node = process.execPath;
 const vite = join(root, 'node_modules', 'vite', 'bin', 'vite.js');
 const playwright = join(root, 'node_modules', '@playwright', 'test', 'cli.js');
+const port = Number(process.env.E2E_PORT ?? 4173);
+const baseURL = `http://127.0.0.1:${port}`;
 
 function isReady() {
   return new Promise((resolve) => {
-    const socket = createConnection({ host: '127.0.0.1', port: 4173 });
+    const socket = createConnection({ host: '127.0.0.1', port });
     socket.setTimeout(500);
     socket.on('connect', () => { socket.destroy(); resolve(true); });
     socket.on('error', () => resolve(false));
@@ -27,11 +29,11 @@ async function waitForServer() {
 }
 
 if (await isReady()) {
-  console.error('4173-port band. Uni bo‘shatib, testni qayta ishga tushiring.');
+  console.error(`${port}-port band. Uni bo‘shatib, testni qayta ishga tushiring.`);
   process.exit(1);
 }
 
-const server = spawn(node, [vite, '--mode', 'e2e', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
+const server = spawn(node, [vite, '--mode', 'e2e', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
   cwd: root,
   stdio: 'ignore',
   windowsHide: true,
@@ -40,7 +42,12 @@ const server = spawn(node, [vite, '--mode', 'e2e', '--host', '127.0.0.1', '--por
 let exitCode = 1;
 try {
   await waitForServer();
-  const result = spawnSync(node, [playwright, 'test'], { cwd: root, stdio: 'inherit', windowsHide: true });
+  const result = spawnSync(node, [playwright, 'test'], {
+    cwd: root,
+    env: { ...process.env, E2E_BASE_URL: baseURL },
+    stdio: 'inherit',
+    windowsHide: true,
+  });
   exitCode = result.status ?? 1;
 } finally {
   if (process.platform === 'win32' && server.pid) {

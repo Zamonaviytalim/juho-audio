@@ -41,20 +41,20 @@ test('home page, cover, catalogue, search and hash links work', async ({ page })
 test('global player supports play, pause, seek, speed, next and persisted resume', async ({ page }) => {
   await mockLessonAudio(page);
   await page.goto('/');
-  await page.getByRole('button', { name: '1-darsni tinglash' }).click();
+  await page.getByRole('button', { name: '1-darsni tinglash', exact: true }).click();
   const miniPlayer = page.getByLabel('Mini player');
   await expect(miniPlayer).toBeVisible();
   await expect(miniPlayer.getByRole('button', { name: 'Pauza' })).toBeVisible();
   await miniPlayer.getByRole('button', { name: 'Pauza' }).click();
   await expect(miniPlayer.getByRole('button', { name: 'Ijro etish' })).toBeVisible();
-  await miniPlayer.getByRole('button', { name: '1×' }).click();
-  await miniPlayer.getByRole('button', { name: '1.25×' }).click();
+  await miniPlayer.getByRole('button', { name: 'Audioni tezlashtirish' }).click();
+  await expect(miniPlayer.getByRole('button', { name: 'Joriy tinglash tezligi: 1.15 karra' })).toBeVisible();
   await miniPlayer.getByRole('button', { name: 'Ijro etish' }).click();
   await page.waitForTimeout(1_200);
   await miniPlayer.getByRole('button', { name: 'Pauza' }).click();
   const storedBeforeReload = await page.evaluate(() => localStorage.getItem('juho-audio-state'));
   expect(storedBeforeReload).toContain('lesson-01');
-  expect(storedBeforeReload).toContain('1.25');
+  expect(storedBeforeReload).toContain('1.15');
   await page.reload();
   await expect(page.getByText('Tinglashni davom ettiring')).toBeVisible();
 });
@@ -62,7 +62,7 @@ test('global player supports play, pause, seek, speed, next and persisted resume
 test('full player and settings are keyboard accessible', async ({ page }) => {
   await mockLessonAudio(page);
   await page.goto('/');
-  await page.getByRole('button', { name: '1-darsni tinglash' }).click();
+  await page.getByRole('button', { name: '1-darsni tinglash', exact: true }).click();
   await page.getByLabel('Mini player').locator('.mini-track').click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
