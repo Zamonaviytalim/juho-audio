@@ -18,10 +18,15 @@ describe('versioned local storage', () => {
     expect(migrated.progress['lesson-01']).toEqual({ currentTime: 12 });
   });
 
+  it('uses dark mode by default and preserves an explicit new theme choice', () => {
+    expect(defaultState.theme).toBe('dark');
+    expect(migrateState({ version: 1, theme: 'light' }).theme).toBe('dark');
+    expect(migrateState({ version: STORAGE_VERSION, theme: 'light' }).theme).toBe('light');
+  });
+
   it('round-trips saved state', () => {
     const next = { ...defaultState, playbackRate: 1.25, lastLessonId: 'lesson-04' };
     saveState(next);
     expect(loadState()).toEqual(next);
   });
 });
-

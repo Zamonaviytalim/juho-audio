@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#063f49" />
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('juho-audio-state') || 'null');
+        const theme = saved?.version >= 2 && saved?.theme === 'light' ? 'light' : 'dark';
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    </script>
     <meta name="description" content="“Juho va uning hikoyalari” qo‘llanmasidagi 30 ta hikoyani qulay tinglang." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uz_UZ" />
@@ -24,4 +35,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

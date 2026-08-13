@@ -1,7 +1,7 @@
 import type { LessonProgress } from './utils';
 
 const STORAGE_KEY = 'juho-audio-state';
-export const STORAGE_VERSION = 1;
+export const STORAGE_VERSION = 2;
 
 export interface PersistedState {
   version: number;
@@ -21,7 +21,7 @@ export const defaultState: PersistedState = {
   playbackRate: 1,
   autoplay: false,
   favorites: [],
-  theme: 'light',
+  theme: 'dark',
   sleepTimerMinutes: null,
 };
 
@@ -29,12 +29,19 @@ export function migrateState(value: unknown): PersistedState {
   if (!value || typeof value !== 'object') return { ...defaultState };
   const candidate = value as Partial<PersistedState>;
   const progress = candidate.progress && typeof candidate.progress === 'object' ? candidate.progress : {};
+  const savedTheme =
+    typeof candidate.version === 'number' &&
+    candidate.version >= 2 &&
+    (candidate.theme === 'light' || candidate.theme === 'dark')
+      ? candidate.theme
+      : defaultState.theme;
   return {
     ...defaultState,
     ...candidate,
     version: STORAGE_VERSION,
     progress,
     favorites: Array.isArray(candidate.favorites) ? candidate.favorites : [],
+    theme: savedTheme,
     playbackRate:
       typeof candidate.playbackRate === 'number' && candidate.playbackRate > 0
         ? candidate.playbackRate
@@ -61,4 +68,3 @@ export function clearStoredProgress(state: PersistedState): PersistedState {
   saveState(next);
   return next;
 }
-
