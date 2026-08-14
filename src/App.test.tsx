@@ -15,11 +15,12 @@ describe('Juho Audio application', () => {
     expect(firstTitle).toHaveAttribute('dir', 'rtl');
   });
 
-  it('enables mapped audio and keeps missing lessons honestly unavailable', () => {
+  it('enables all mapped lesson audio', () => {
     render(<App />);
-    expect(screen.getAllByText('Audio hali joylanmagan')).toHaveLength(14);
+    expect(screen.queryByText('Audio hali joylanmagan')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: '1-darsni tinglash' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: '17-dars audiosi hali mavjud emas' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: '17-darsni tinglash' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: '30-darsni tinglash' })).toBeEnabled();
   });
 
   it('searches and resets the lesson catalogue', async () => {

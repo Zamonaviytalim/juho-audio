@@ -15,5 +15,19 @@ export const audioFilesByLesson = {
   "lesson-13": "audio/lesson-13.mp3",
   "lesson-14": "audio/lesson-14.mp3",
   "lesson-15": "audio/lesson-15.mp3",
-  "lesson-16": "audio/lesson-16.mp3"
+  "lesson-16": "audio/lesson-16.mp3",
+  "lesson-17": "audio/lesson-17.mp3",
+  "lesson-18": "audio/lesson-18.mp3",
+  "lesson-19": "audio/lesson-19.mp3",
+  "lesson-20": "audio/lesson-20.mp3",
+  "lesson-21": "audio/lesson-21.mp3",
+  "lesson-22": "audio/lesson-22.mp3",
+  "lesson-23": "audio/lesson-23.mp3",
+  "lesson-24": "audio/lesson-24.mp3",
+  "lesson-25": "audio/lesson-25.mp3",
+  "lesson-26": "audio/lesson-26.mp3",
+  "lesson-27": "audio/lesson-27.mp3",
+  "lesson-28": "audio/lesson-28.mp3",
+  "lesson-29": "audio/lesson-29.mp3",
+  "lesson-30": "audio/lesson-30.mp3"
 } as const satisfies Record<string, string>;
