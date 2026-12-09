@@ -1,6 +1,7 @@
 import { audioFilesByLesson as audioFiles1 } from './audioAvailability.generated';
 import { audioFilesByLesson as audioFiles2 } from './audioAvailability2.generated';
 import { lessonTitles2, lessonWords2 } from './lessons2';
+import { translations2, type LessonTranslation } from './translations2';
 import { BOOK } from './book';
 
 export interface Lesson {
@@ -12,6 +13,7 @@ export interface Lesson {
   description?: string;
   isAvailable: boolean;
   words?: ReadonlyArray<readonly [string, string]>;
+  translation?: LessonTranslation;
 }
 
 export const lessonTitles = [
@@ -63,5 +65,6 @@ export const lessons: Lesson[] = activeTitles.map((titleArabic, index) => {
     audioSrc: audioFilesByLesson[id] ?? `audio/${id}.mp3`,
     isAvailable: id in audioFilesByLesson || (e2eFixtureEnabled && number <= 2),
     words: BOOK === 2 ? lessonWords2[number] : undefined,
+    translation: BOOK === 2 ? translations2[number] : undefined,
   };
 });

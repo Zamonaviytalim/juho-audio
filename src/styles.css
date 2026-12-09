@@ -2638,3 +2638,16 @@ input[type='range'] {
 .lesson-words .w-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.35rem;line-height:1.7}
 .lesson-words .w-uz{opacity:.85;text-align:right;font-size:.95rem}
 @media (prefers-reduced-motion:reduce){.lesson-words summary::before{transition:none}}
+
+.lesson-tabs-wrap{margin:.4rem 0 .7rem}
+.lesson-tabs{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none}
+.lesson-tabs button{flex:1 0 auto;min-height:44px;padding:0 .8rem;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.lesson-tabs button.on{background:var(--accent,#1f7a5a);color:#fff;border-color:transparent}
+.lesson-panel{margin-top:.6rem;padding:.8rem;border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent);max-height:60vh;overflow:auto}
+.tr-text p{margin:0 0 .7rem;line-height:1.65;font-size:1rem}
+.tr-text .tr-ibra{padding:.7rem .8rem;border-radius:12px;background:color-mix(in srgb,var(--accent,#1f7a5a) 16%,transparent);margin-bottom:0}
+.words-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.words-grid li{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.6rem .4rem;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent);text-align:center}
+.words-grid .w-ar{font-size:1.5rem;line-height:1.5}
+.words-grid .w-uz{font-size:.9rem;opacity:.85}
+@media (max-width:420px){.words-grid{grid-template-columns:repeat(2,1fr)}}

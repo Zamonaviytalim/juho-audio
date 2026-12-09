@@ -875,6 +875,7 @@ interface LessonCardProps {
 function LessonCard({ lesson, progress, favorite, active, playing, highlighted, onPlay, onFavorite, onShare }: LessonCardProps) {
   const status = lessonStatus(progress);
   const percent = progress?.percent ?? 0;
+  const [tab, setTab] = useState<'audio' | 'tarjima' | 'soz'>('audio');
   return (
     <article id={lesson.id} className={`lesson-card ${active ? 'active' : ''} ${highlighted ? 'highlighted' : ''}`}>
       <div className="lesson-topline">
@@ -887,15 +888,31 @@ function LessonCard({ lesson, progress, favorite, active, playing, highlighted, 
         </div>
       </div>
       <h3 lang="ar" dir="rtl" className="arabic-title">{lesson.titleArabic}</h3>
-      {lesson.words && lesson.words.length > 0 && (
-        <details className="lesson-words">
-          <summary>So‘z boyligi ({lesson.words.length})</summary>
-          <ul>
-            {lesson.words.map(([ar, uz]) => (
-              <li key={ar}><span lang="ar" dir="rtl" className="w-ar">{ar}</span><span className="w-uz">{uz}</span></li>
+      {(lesson.words || lesson.translation) && (
+        <div className="lesson-tabs-wrap">
+          <div className="lesson-tabs" role="tablist" aria-label={`${lesson.number}-dars bo‘limlari`}>
+            {([['audio', '🎧 Audio'], ['tarjima', '📖 Tarjima'], ['soz', '🗂 So‘z boyligi']] as const).map(([key, label]) => (
+              <button key={key} type="button" role="tab" id={`${lesson.id}-tab-${key}`} aria-selected={tab === key} aria-controls={`${lesson.id}-panel`} className={tab === key ? 'on' : ''} onClick={() => setTab(key)}>{label}</button>
             ))}
-          </ul>
-        </details>
+          </div>
+          {tab !== 'audio' && (
+            <div className="lesson-panel" role="tabpanel" id={`${lesson.id}-panel`} aria-labelledby={`${lesson.id}-tab-${tab}`}>
+              {tab === 'tarjima' && lesson.translation && (
+                <div className="tr-text">
+                  {lesson.translation.paras.map((para, i) => <p key={i}>{para}</p>)}
+                  <p className="tr-ibra"><strong>Ibrat:</strong> {lesson.translation.ibra}</p>
+                </div>
+              )}
+              {tab === 'soz' && lesson.words && (
+                <ul className="words-grid">
+                  {lesson.words.map(([ar, uz]) => (
+                    <li key={ar}><span lang="ar" dir="rtl" className="w-ar">{ar}</span><span className="w-uz">{uz}</span></li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
       )}
       <div className="lesson-meta">
         {lesson.isAvailable ? <span><Clock3 aria-hidden="true" /> {progress?.duration ? formatTime(progress.duration) : 'Davomiylik aniqlanadi'}</span> : <span className="unavailable"><CircleAlert aria-hidden="true" /> Audio hali joylanmagan</span>}
