@@ -4,21 +4,25 @@ import { dirname, extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const lessonFile = join(root, 'src', 'data', 'lessons.ts');
-const audioDirectory = join(root, 'public', 'audio');
-const generatedFile = join(root, 'src', 'data', 'audioAvailability.generated.ts');
+const book = process.argv.includes('--book=2') || process.argv.includes('--book') && process.argv[process.argv.indexOf('--book') + 1] === '2' ? 2 : 1;
+const lessonFile = join(root, 'src', 'data', book === 2 ? 'lessons2.ts' : 'lessons.ts');
+const audioDirectory = join(root, book === 2 ? 'public-2' : 'public', 'audio');
+const generatedFile = join(root, 'src', 'data', book === 2 ? 'audioAvailability2.generated.ts' : 'audioAvailability.generated.ts');
+const lessonCount = book === 2 ? 48 : 30;
 const shouldWrite = process.argv.includes('--write');
 const supportedExtensions = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.wav', '.webm']);
-const titleFingerprint = '94fdf6fff554675fb4256f009c47fcd36ce137931f2ec05299d7ab7f1c0fbdc5';
+const titleFingerprint = book === 2
+  ? 'e12b25939dd46b0284f1c240fb766f3821d7c4459ce61f119713710b26289e80'
+  : '94fdf6fff554675fb4256f009c47fcd36ce137931f2ec05299d7ab7f1c0fbdc5';
 
 let hasErrors = false;
 const errors = [];
 const warnings = [];
 const source = readFileSync(lessonFile, 'utf8');
-const titleBlock = source.match(/export const lessonTitles = \[([\s\S]*?)\] as const;/)?.[1] ?? '';
+const titleBlock = source.match(/export const lessonTitles2? = \[([\s\S]*?)\] as const;/)?.[1] ?? '';
 const titles = [...titleBlock.matchAll(/^\s*'(.+)',\s*$/gm)].map((match) => match[1]);
 
-if (titles.length !== 30) errors.push(`Darslar soni 30 emas: ${titles.length}.`);
+if (titles.length !== lessonCount) errors.push(`Darslar soni ${lessonCount} emas: ${titles.length}.`);
 const fingerprint = createHash('sha256').update(titles.join('\n')).digest('hex');
 if (fingerprint !== titleFingerprint) {
   errors.push('Arabcha mundarija matnlari yoki ularning tartibi o‘zgargan.');
@@ -46,8 +50,8 @@ for (const entry of audioFiles) {
     continue;
   }
   const number = Number(match[1]);
-  if (number < 1 || number > 30) {
-    errors.push(`${entry.name}: dars raqami 01–30 oralig‘ida emas.`);
+  if (number < 1 || number > lessonCount) {
+    errors.push(`${entry.name}: dars raqami 01–${lessonCount} oralig‘ida emas.`);
     continue;
   }
   if (size === 0) {
@@ -62,7 +66,7 @@ for (const entry of audioFiles) {
   mapping[id] = `audio/${entry.name}`;
 }
 
-const missing = Array.from({ length: 30 }, (_, index) => `lesson-${String(index + 1).padStart(2, '0')}`)
+const missing = Array.from({ length: lessonCount }, (_, index) => `lesson-${String(index + 1).padStart(2, '0')}`)
   .filter((id) => !mapping[id]);
 
 if (missing.length) warnings.push(`${missing.length} ta audio hali yo‘q: ${missing.join(', ')}.`);
@@ -80,8 +84,8 @@ for (const warning of warnings) console.warn(`⚠ ${warning}`);
 for (const error of errors) console.error(`✖ ${error}`);
 hasErrors = errors.length > 0;
 
-console.log(`✓ 30 ta dars katalogi tekshirildi.`);
-console.log(`✓ ${Object.keys(mapping).length}/30 ta audio bog‘langan.`);
+console.log(`✓ ${lessonCount} ta dars katalogi (${book}-qism) tekshirildi.`);
+console.log(`✓ ${Object.keys(mapping).length}/${lessonCount} ta audio bog‘langan.`);
 console.log(`✓ Jami audio hajmi: ${(totalBytes / 1024 / 1024).toFixed(2)} MB.`);
 if (shouldWrite) console.log(`✓ ${relative(root, generatedFile)} yangilandi.`);
 

@@ -4,9 +4,11 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const source = join(root, 'public', 'images', 'cover-original.png');
-const images = join(root, 'public', 'images');
-const icons = join(root, 'public', 'icons');
+const book2 = process.argv.includes('--book=2');
+const publicDir = join(root, book2 ? 'public-2' : 'public');
+const source = join(publicDir, 'images', 'cover-original.png');
+const images = join(publicDir, 'images');
+const icons = join(publicDir, 'icons');
 await mkdir(images, { recursive: true });
 await mkdir(icons, { recursive: true });
 
@@ -54,8 +56,8 @@ const socialOverlay = Buffer.from(`
     <path d="M74 86H590" stroke="#ecad38" stroke-width="3"/>
     <text x="74" y="177" fill="#f4c45b" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">AUDIO QO‘LLANMA</text>
     <text x="74" y="268" fill="#fffaf0" font-family="Arial, sans-serif" font-size="64" font-weight="700">Juho va uning</text>
-    <text x="74" y="344" fill="#fffaf0" font-family="Arial, sans-serif" font-size="64" font-weight="700">hikoyalari</text>
-    <text x="74" y="415" fill="#bad0cd" font-family="Arial, sans-serif" font-size="28">30 ta arabcha audio hikoya</text>
+    <text x="74" y="344" fill="#fffaf0" font-family="Arial, sans-serif" font-size="64" font-weight="700">hikoyalari${book2 ? ' · 2-qism' : ''}</text>
+    <text x="74" y="415" fill="#bad0cd" font-family="Arial, sans-serif" font-size="28">${book2 ? 48 : 30} ta arabcha audio hikoya</text>
     <rect x="74" y="474" width="236" height="58" rx="29" fill="#ecad38"/>
     <text x="192" y="512" fill="#063f49" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700">Tinglang va o‘rganing</text>
     <rect x="826" y="52" width="300" height="460" rx="9" fill="#022f36" opacity=".35" transform="rotate(4 976 282)"/>

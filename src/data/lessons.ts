@@ -1,4 +1,7 @@
-import { audioFilesByLesson } from './audioAvailability.generated';
+import { audioFilesByLesson as audioFiles1 } from './audioAvailability.generated';
+import { audioFilesByLesson as audioFiles2 } from './audioAvailability2.generated';
+import { lessonTitles2, lessonWords2 } from './lessons2';
+import { BOOK } from './book';
 
 export interface Lesson {
   id: `lesson-${string}`;
@@ -8,6 +11,7 @@ export interface Lesson {
   duration?: number;
   description?: string;
   isAvailable: boolean;
+  words?: ReadonlyArray<readonly [string, string]>;
 }
 
 export const lessonTitles = [
@@ -45,7 +49,10 @@ export const lessonTitles = [
 
 const e2eFixtureEnabled = import.meta.env.MODE === 'e2e';
 
-export const lessons: Lesson[] = lessonTitles.map((titleArabic, index) => {
+const activeTitles: ReadonlyArray<string> = BOOK === 2 ? lessonTitles2 : lessonTitles;
+const audioFilesByLesson: Record<string, string> = BOOK === 2 ? audioFiles2 : audioFiles1;
+
+export const lessons: Lesson[] = activeTitles.map((titleArabic, index) => {
   const number = index + 1;
   const id = `lesson-${String(number).padStart(2, '0')}` as const;
 
@@ -53,7 +60,8 @@ export const lessons: Lesson[] = lessonTitles.map((titleArabic, index) => {
     id,
     number,
     titleArabic,
-    audioSrc: audioFilesByLesson[id as keyof typeof audioFilesByLesson] ?? `audio/${id}.mp3`,
+    audioSrc: audioFilesByLesson[id] ?? `audio/${id}.mp3`,
     isAvailable: id in audioFilesByLesson || (e2eFixtureEnabled && number <= 2),
+    words: BOOK === 2 ? lessonWords2[number] : undefined,
   };
 });

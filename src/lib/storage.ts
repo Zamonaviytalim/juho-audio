@@ -1,6 +1,7 @@
 import type { LessonProgress } from './utils';
 
-const STORAGE_KEY = 'juho-audio-state';
+import { bookInfo } from '../data/book';
+const STORAGE_KEY = bookInfo.storageKey;
 export const STORAGE_VERSION = 2;
 
 export interface PersistedState {

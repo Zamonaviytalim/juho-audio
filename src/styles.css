@@ -2626,3 +2626,15 @@ input[type='range'] {
     transition-duration: 0.01ms !important;
   }
 }
+
+.hero-part{font-size:.55em;opacity:.85;white-space:nowrap}
+.lesson-words{margin:.35rem 0 .6rem;border-top:1px dashed color-mix(in srgb,currentColor 25%,transparent);padding-top:.5rem}
+.lesson-words summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none;display:flex;align-items:center;gap:.4rem;min-height:44px}
+.lesson-words summary::-webkit-details-marker{display:none}
+.lesson-words summary::before{content:'▸';transition:transform .2s}
+.lesson-words[open] summary::before{transform:rotate(90deg)}
+.lesson-words ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.lesson-words li{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.3rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.lesson-words .w-ar{font-family:'Noto Naskh Arabic',serif;font-size:1.35rem;line-height:1.7}
+.lesson-words .w-uz{opacity:.85;text-align:right;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.lesson-words summary::before{transition:none}}

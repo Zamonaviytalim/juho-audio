@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/validate-content.mjs --write && vite",
     "dev:e2e": "vite --mode e2e",
-    "build": "node scripts/validate-content.mjs --write && tsc -b && vite build",
+    "build": "node scripts/validate-content.mjs --write && node scripts/validate-content.mjs --write --book 2 && tsc -b && vite build && vite build --mode book2",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -b --pretty false",
@@ -15,9 +15,11 @@
     "test:e2e": "node scripts/run-e2e.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "validate:content": "node scripts/validate-content.mjs",
+    "validate:content": "node scripts/validate-content.mjs && node scripts/validate-content.mjs --book 2",
     "generate:images": "node scripts/generate-images.mjs",
-    "generate:qr": "node scripts/generate-qr.mjs"
+    "generate:qr": "node scripts/generate-qr.mjs",
+    "dev:2": "node scripts/validate-content.mjs --write --book 2 && vite --mode book2",
+    "generate:images:2": "node scripts/generate-images.mjs --book=2"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.2.6",

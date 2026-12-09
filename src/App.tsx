@@ -45,6 +45,7 @@ import {
 } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { lessons, type Lesson } from './data/lessons';
+import { bookInfo } from './data/book';
 import {
   clearStoredProgress,
   loadState,
@@ -304,7 +305,7 @@ function App() {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: activeLesson.titleArabic,
       artist: `${activeLesson.number}-dars`,
-      album: 'Juho va uning hikoyalari',
+      album: bookInfo.shortTitle,
       artwork: [
         { src: assetUrl('icons/icon-192.png'), sizes: '192x192', type: 'image/png' },
         { src: assetUrl('icons/icon-512.png'), sizes: '512x512', type: 'image/png' },
@@ -469,7 +470,7 @@ function App() {
     const url = new URL(window.location.href);
     url.hash = lesson.id;
     const shareData = {
-      title: `${lesson.number}-dars — Juho va uning hikoyalari`,
+      title: `${lesson.number}-dars — ${bookInfo.shortTitle}`,
       text: lesson.titleArabic,
       url: url.toString(),
     };
@@ -580,15 +581,15 @@ function App() {
         <section className="hero section-frame" aria-labelledby="hero-title">
           <div className="hero-copy">
             <div className="eyebrow"><Sparkles aria-hidden="true" /> Arabcha o‘qish qo‘llanmasi</div>
-            <h1 id="hero-title">Juho va uning hikoyalari</h1>
+            <h1 id="hero-title">Juho va uning hikoyalari{bookInfo.part === '2-qism' && <small className="hero-part"> · 2-qism</small>}</h1>
             <p className="hero-lead">
-              Ushbu audio platforma “Juho va uning hikoyalari” qo‘llanmasidagi 30 ta hikoyani qulay
+              Ushbu audio platforma “Juho va uning hikoyalari” qo‘llanmasidagi {bookInfo.count} ta hikoyani qulay
               tartibda tinglash uchun yaratildi. Kerakli darsni tanlang, tinglash tezligini sozlang va
               istalgan vaqtda to‘xtagan joyingizdan davom eting.
             </p>
             <div className="hero-meta" aria-label="Qo‘llanma ma’lumotlari">
-              <span><Headphones aria-hidden="true" /> 30 ta audio hikoya</span>
-              <span><BookOpen aria-hidden="true" /> 1-qism</span>
+              <span><Headphones aria-hidden="true" /> {bookInfo.count} ta audio hikoya</span>
+              <span><BookOpen aria-hidden="true" /> {bookInfo.part}</span>
               <span><Clock3 aria-hidden="true" /> {availableCount ? `${availableCount} ta audio tayyor` : 'Audiolar kutilmoqda'}</span>
             </div>
             <div className="hero-actions">
@@ -603,11 +604,14 @@ function App() {
               <button className="button button-ghost" type="button" onClick={() => void requestInstall()}>
                 <Smartphone aria-hidden="true" /> Ilovani o‘rnatish
               </button>
+              <a className="button button-ghost" href={bookInfo.otherPart.href}>
+                <BookOpen aria-hidden="true" /> {bookInfo.otherPart.label}
+              </a>
             </div>
           </div>
           <div className="hero-art" aria-label="Qo‘llanmaning yupqa kitob ko‘rinishidagi muqovasi">
             <BookMockup />
-            <div className="cover-caption"><span>30</span> hikoya · arabcha matn · audio</div>
+            <div className="cover-caption"><span>{bookInfo.count}</span> hikoya · arabcha matn · audio</div>
           </div>
           <button className="scroll-cue" type="button" onClick={scrollToLessons} aria-label="Darslarga o‘tish">
             <ArrowDown aria-hidden="true" />
@@ -651,14 +655,14 @@ function App() {
           <div className="section-heading lessons-heading">
             <div>
               <span className="kicker">Mundarija</span>
-              <h2 id="lessons-title">30 ta hikoya</h2>
+              <h2 id="lessons-title">{bookInfo.count} ta hikoya</h2>
               <p>Kitobdagi tartib saqlangan. Arabcha sarlavhalar to‘liq harakatlari bilan berilgan.</p>
             </div>
-            <div className="overall-progress" aria-label={`${completedCount} ta darsdan 30 tasi tinglandi, ${overallPercent} foiz`}>
+            <div className="overall-progress" aria-label={`${completedCount} ta darsdan ${bookInfo.count} tasi tinglandi, ${overallPercent} foiz`}>
               <div className="progress-ring" style={{ '--progress': `${overallPercent * 3.6}deg` } as React.CSSProperties}>
                 <span>{overallPercent}%</span>
               </div>
-              <div><strong>{completedCount}/30</strong><span>dars tinglandi</span></div>
+              <div><strong>{completedCount}/{bookInfo.count}</strong><span>dars tinglandi</span></div>
             </div>
           </div>
 
@@ -667,7 +671,7 @@ function App() {
               <Info aria-hidden="true" />
               <div>
                 <strong>Audiolar keyinroq joylanadi</strong>
-                <p>Hozir barcha 30 dars va player arxitekturasi tayyor. Audio fayllar qo‘shilgach, play tugmalari avtomatik faollashadi.</p>
+                <p>Hozir barcha {bookInfo.count} dars va player arxitekturasi tayyor. Audio fayllar qo‘shilgach, play tugmalari avtomatik faollashadi.</p>
               </div>
             </div>
           )}
@@ -883,6 +887,16 @@ function LessonCard({ lesson, progress, favorite, active, playing, highlighted, 
         </div>
       </div>
       <h3 lang="ar" dir="rtl" className="arabic-title">{lesson.titleArabic}</h3>
+      {lesson.words && lesson.words.length > 0 && (
+        <details className="lesson-words">
+          <summary>So‘z boyligi ({lesson.words.length})</summary>
+          <ul>
+            {lesson.words.map(([ar, uz]) => (
+              <li key={ar}><span lang="ar" dir="rtl" className="w-ar">{ar}</span><span className="w-uz">{uz}</span></li>
+            ))}
+          </ul>
+        </details>
+      )}
       <div className="lesson-meta">
         {lesson.isAvailable ? <span><Clock3 aria-hidden="true" /> {progress?.duration ? formatTime(progress.duration) : 'Davomiylik aniqlanadi'}</span> : <span className="unavailable"><CircleAlert aria-hidden="true" /> Audio hali joylanmagan</span>}
         {status === 'complete' && <span className="status complete"><Check aria-hidden="true" /> Tinglandi</span>}
@@ -996,11 +1010,11 @@ function PlayerDialog(props: PlayerDialogProps) {
           <button type="button" className="icon-button" aria-label="Qo‘shimcha ma’lumot" onClick={() => setSleepMenuOpen((value) => !value)}><MoreHorizontal /></button>
         </div>
         <div className="player-content">
-          <div className="player-cover-wrap"><img className="player-cover" src={assetUrl('images/cover-optimized.webp')} width="1334" height="2048" alt="Juho va uning hikoyalari kitobi muqovasi" /></div>
+          <div className="player-cover-wrap"><img className="player-cover" src={assetUrl('images/cover-optimized.webp')} width="1334" height="2048" alt={bookInfo.coverAlt} /></div>
           <div className="player-details">
             <span className="player-lesson-number">{props.lesson.number}-dars</span>
             <h2 id="player-title" lang="ar" dir="rtl" className="arabic-title player-arabic">{props.lesson.titleArabic}</h2>
-            <p>Juho va uning hikoyalari</p>
+            <p>{bookInfo.shortTitle}</p>
           </div>
           {props.error && <div className="player-error" role="alert"><CircleAlert /> {props.error}</div>}
           <div className="main-scrubber">
