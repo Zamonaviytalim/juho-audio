@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
     },
     VitePWA({
       disable: isTest,
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       includeAssets: [
         'images/cover-optimized.webp',
         'images/cover-mockup.png',
