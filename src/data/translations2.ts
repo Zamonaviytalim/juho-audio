@@ -184,18 +184,17 @@ export const translations2: Record<number, LessonTranslation> = {
       "Oxirida dedi: «Rahmat, bularning ichida menga yoqqani yo‘q!» va yurib ketdi.",
       "Sotuvchi uning orqasidan yugurib dedi: «Juho! Uch xil uzumni yeb qo‘yding-ku!» Juho uyalib dedi: «To‘g‘ri aytasan.» Va yegan narsasining haqini to‘ladi."
     ],
-    "ibra": "Birovning haqidan totgan odam uni to‘lashi kerak."
+    "ibra": "Birovning saxiyligidan suiiste’mol qilma."
   },
   "19": {
     "paras": [
       "Juho bir kunga boy odamning qo‘ylariga cho‘pon bo‘ldi. Ketishdan oldin boy unga dedi: «Qo‘ylarga yaxshi qara va ularni yaxshilab sana!»",
-      "Juho qo‘ylarni yaylovga olib borib, daraxt tagiga o‘tirdi, sanab dedi: «Yigirmata sovliq.»",
-      "Lekin qo‘ylar qimirlab turardi va har safar sanaganda son boshqacha chiqardi: o‘n to‘qqiz, keyin yigirma bir, keyin o‘n sakkiz.",
-      "Keyin Juho o‘ylab, qo‘ra eshigi oldida turdi, qo‘ylarni birma-bir kiritdi va har bir sovliq uchun cho‘ntagiga bittadan tosh solib bordi.",
-      "Son to‘liq yigirma chiqdi. Juho jilmayib dedi: «Yechim oddiy, lekin sokin bosh kerak.»",
+      "Juho qo‘ylarni yaylovga olib borib, daraxt tagiga o‘tirdi, sanab dedi: «Yigirmata sovliq.» Lekin qo‘ylar qimirlab turardi va har safar sanaganda son boshqacha chiqardi.",
+      "Shunday qilib o‘n to‘qqiztani, keyin yigirma bittani, keyin o‘n sakkiztani sanadi. Keyin Juho o‘ylab, qo‘ra eshigi oldida turdi, qo‘ylarni birma-bir kiritdi va har bir sovliq uchun cho‘ntagiga bittadan tosh solib bordi.",
+      "Keyin toshlarni sanadi va cho‘ntagida yigirmata tosh topdi. Juho jilmayib dedi: «Yechim oddiy, lekin sokin bosh kerak.»",
       "Kechqurun qo‘y egasi unga rahmat aytib, pishloq va non berdi."
     ],
-    "ibra": "Tartibli ish tartibsizlikni hal qiladi."
+    "ibra": "Tartib bilan ish yengil bo‘ladi."
   },
   "20": {
     "paras": [
@@ -210,9 +209,9 @@ export const translations2: Record<number, LessonTranslation> = {
   },
   "21": {
     "paras": [
-      "Qishloq ahli Juhodan bir kunga bolalarini o‘qitib berishni so‘radi, chunki muallim kasal edi.",
+      "Qishloq ahli Juhodan bir hafta bolalarini o‘qitib berishni so‘radi, chunki muallim kasal edi.",
       "Juho sinfga kirib so‘radi: «Bugun sizlarga nimani o‘rgatishimni bilasizlarmi?» Bolalar: «Yo‘q!» — dedi. U dedi: «Unda foydasi yo‘q, tarqalinglar!»",
-      "Ertasi kuni ham shu savolni berdi, ular: «Ha, bilamiz!» — dedilar. U dedi: «Unda menga ehtiyojlaring yo‘q!»",
+      "Ertasi kuni ham shu savolni berdi, ular: «Ha, bilamiz!» — dedilar. U dedi: «Unda menga muhtoj emassizlar!»",
       "Uchinchi kuni ularning yarmi: «Ha», yarmi: «Yo‘q» — dedi. Juho dedi: «Biladigani bilmaydiganiga o‘rgatsin!»",
       "Bolalar kulishdi, biladiganlari bilmaydiganlarning yoniga o‘tirib, birga o‘rgana boshlashdi.",
       "Hafta oxirida bolalar: «Juho, siz eng yaxshi muallimsiz!» — dedilar. U dedi: «Yo‘q, siz eng yaxshi o‘quvchilarsiz!»"
@@ -311,10 +310,10 @@ export const translations2: Record<number, LessonTranslation> = {
       "Qishda qo‘shni Juhoning eshigi oldiga ochlikdan titrab kelib dedi: «Menga non ber!»",
       "Juho unga bir non berib dedi: «Ol, bahorda ekish uchun senga bir qop bug‘doy beraman.»",
       "Bahor kelib, Juho unga bug‘doy va ketmon berdi. Lekin qo‘shni: «Men mehnatni yoqtirmayman!» — dedi va ekish uchun berilgan bug‘doyning hammasini yeb qo‘ydi!",
-      "Ikkinchi qish kelganda yana ochlikdan keldi. Juho mehribonlik bilan dedi: «Do‘stim, qishda yeydigan noningni yozda o‘z qo‘ling bilan ekasan.»",
+      "Ikkinchi qish kelganda yana ochlikdan keldi. Juho mehribonlik bilan dedi: «Do‘stim, qishda non istasang, bahorda bug‘doy ek.»",
       "Bu safar qo‘shni tushundi, ekdi, o‘rdi va shundan keyin hech kimdan hech narsa so‘ramadi."
     ],
-    "ibra": "Yozda ishlamagan qishda och qoladi."
+    "ibra": "Ekish vaqtida ekkan odam hosil vaqtida xursand bo‘ladi."
   },
   "31": {
     "paras": [
@@ -350,26 +349,24 @@ export const translations2: Record<number, LessonTranslation> = {
   },
   "34": {
     "paras": [
-      "Juho, o‘g‘li va ularning eshagi bozorga chiqishdi. Juho piyoda ketar, bola eshakka minib olgan edi.",
-      "Bir kishi dedi: «Naqadar odobsiz bola! Otasi piyoda, o‘zi minib olibdi!» Bola tushdi, Juho mindi.",
-      "Bir ayol dedi: «Naqadar berahm ota! O‘zi minib, bolasini piyoda yuritibdi!» Ikkovi birga mindi.",
-      "Do‘kondor dedi: «Naqadar berahmlar! Zaif eshakni qiynayapti!» Ular tushib, eshakning orqasidan yurdi.",
-      "Odamlar kulishdi: «Qanday ahmoqlar, eshak bo‘sh, o‘zlari piyoda!» Shunda ular eshakni yelkalariga ko‘tarib oldilar!",
-      "Ko‘prik oldida eshak qo‘rqib, daryoga sakrab tushdi. Juho dedi: «Hamma odamni rozi qilmoqchi bo‘lgan eshagidan ayriladi!»"
+      "Juho bir kuni cho‘lga chiqdi, yonida ichida dirhamlar solingan kichkina xalta bor edi. Qumda chuqur qazib, xaltani ko‘mdi. Keyin osmonga qarab jilmaydi va uyiga qaytdi. Bir necha kundan keyin pulini olish uchun qaytib keldi.",
+      "U u yer-bu yerni qazidi, lekin hech narsa topolmadi.",
+      "Yonidan bir kishi o‘tib so‘radi: «Nima qidiryapsan, Juho?» U dedi: «Pulimni shu yerga ko‘mgandim, joyini unutib qo‘ydim.»",
+      "Kishi dedi: «Belgi qo‘ymadingmi?» Juho dedi: «Qo‘ydim! Chuqur tepasida katta oq bulut turgandi!»",
+      "U boshini ko‘tarib dedi: «Agar bulut qaytib kelsa, pulimni topardim!»"
     ],
-    "ibra": "Hech kim hamma odamni rozi qila olmaydi."
+    "ibra": "Joyni ko‘rsatmoqchi bo‘lsang, o‘zgarmas belgi tanla."
   },
   "35": {
     "paras": [
       "Juho yo‘lda teri xalta topib ochsa, ichida to‘qson dinor bor ekan.",
-      "Ichida dedi: «Bu pulni yo‘qotgan odam bugun kechasi yig‘laydi.» U bozorda turib: «Kim xalta yo‘qotgan?» — deb chaqirdi.",
-      "Bir intiq odam shoshib kelib dedi: «Men! Xaltamda yuz dinor bor edi!»",
-      "Juho unga uzoq qarab dedi: «Men topgan xaltada faqat to‘qson bor. Demak, bu seniki emas.»",
-      "Kishi jahli chiqib dedi: «O‘n dinorni sen olgansan!» Juho dedi: «Agar men biror narsa olgan bo‘lsam, bozorda chaqirmasdim.»",
-      "Ozdan keyin yana bir kishi yig‘lab keldi va dedi: «Menda to‘qson dinorli xalta yo‘qoldi!» Juho xaltani unga berdi, kishi ko‘p rahmat aytdi.",
-      "Birinchisi esa quruq qo‘l bilan ketdi. Odamlar dedilar: «Ortig‘ini olish uchun yolg‘on aytgan odam asl narsasini yo‘qotadi.»"
+      "Ichida dedi: «Bu pulni yo‘qotgan odam bugun kechasi yig‘laydi.» U bozorda turib, xaltani ko‘tarib: «Kim xalta yo‘qotgan?» — deb chaqirdi.",
+      "Bir kishi shoshib kelib dedi: «Men! Xaltamda yuz dinor bor edi!»",
+      "Juho so‘radi: «Yana nima bor edi?» U dedi: «Esimda yo‘q. Avval xaltani ber!» Juho dedi: «Avval ayt!» Kishi ketib qoldi.",
+      "Ozdan keyin yana bir kishi yig‘lab keldi va dedi: «Teri xaltam yo‘qoldi, ichida to‘qson dinor edi. Yana qizil ip bog‘langan kichkina kalit ham bor edi.»",
+      "Juho xaltani ochib, kalitni u aytganidek topdi. Xaltasini unga qaytardi, kishi ko‘p rahmat aytdi."
     ],
-    "ibra": "Omonat o‘z egasini yaxshilikka yetaklaydi, ochko‘zlik esa o‘zini ochib qo‘yadi."
+    "ibra": "Omonatdorlik — narsani egasiga qaytarishdir."
   },
   "36": {
     "paras": [
@@ -439,7 +436,7 @@ export const translations2: Record<number, LessonTranslation> = {
       "Juho dedi: «Yomg‘ir to‘xtaganda tom tommaydi-ku, nega tuzatay?»",
       "Xotini unga uzoq tikilib, dedi: «Qish kelganda esa suvda uxlaymizmi?»",
       "Juho jim qoldi, narvon va loy olib, quyoshli kuni tomga chiqdi.",
-      "Yomg‘irli kechada quruq tom ostida o‘tirib dedi: «Endi narsalarni qachon tuzatishni bildim: hech kimga kerak bo‘lmaganda!»"
+      "Yomg‘irli kechada quruq tom ostida o‘tirib dedi: «Endi narsalarni qachon tuzatishni bildim: ularga muhtoj bo‘lishimizdan oldin!»"
     ],
     "ibra": "Yomg‘ir kelishidan oldin tomni tuzat."
   },

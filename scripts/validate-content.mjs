@@ -12,7 +12,7 @@ const lessonCount = book === 2 ? 48 : 30;
 const shouldWrite = process.argv.includes('--write');
 const supportedExtensions = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.wav', '.webm']);
 const titleFingerprint = book === 2
-  ? 'e12b25939dd46b0284f1c240fb766f3821d7c4459ce61f119713710b26289e80'
+  ? 'b994ce8a220ec357a6d08828ec7d9d97b4f07b9b3bee5c2569a0535396050d0d'
   : '94fdf6fff554675fb4256f009c47fcd36ce137931f2ec05299d7ab7f1c0fbdc5';
 
 let hasErrors = false;
